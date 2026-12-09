@@ -4,7 +4,7 @@ title: Work with Arbitrum data
 
 ## Introduction
 
-Arbitrum is available on Indexing Co and indexed in real time, delivered to you. This guide shows you how to stream Arbitrum data into your own database or webhook using the same raw API that powers every pipeline, and how to skip straight to a working setup with the ready-made [Arbitrum templates](https://console.indexing.co/templates) in the Console.
+Arbitrum is available on Indexing Co and indexed in real time, delivered to you. This guide shows you how to stream Arbitrum data into your own database or webhook using the same raw API that powers every pipeline, and how to skip straight to a working setup with one of our ready-made Arbitrum templates.
 
 The network key is `ARBITRUM`. You can preview the raw data at any time here: [jiti.indexing.co/networks/ARBITRUM/latest](https://jiti.indexing.co/networks/ARBITRUM/latest). See the [Arbitrum network page](/networks/arbitrum) for status.
 
@@ -12,13 +12,13 @@ The network key is `ARBITRUM`. You can preview the raw data at any time here: [j
 
 You'll need:
 
-- An Indexing Co API key. To get access, sign up at [**accounts.indexing.co**](https://accounts.indexing.co) or email [**hello@indexing.co**](mailto:hello@indexing.co)
-- curl or Postman, or the [Console](https://console.indexing.co)
+- An Indexing Co API key. To get access, [talk to an engineer](https://www.indexing.co/contact) or email [**hello@indexing.co**](mailto:hello@indexing.co)
+- curl or Postman
 - A destination: an active Postgres database, a webhook (grab a temporary one at [webhook.site](https://webhook.site/)), or Kafka
 
 ## Start From a Template
 
-The fastest way to work with Arbitrum data is to start from one of the Arbitrum [templates](https://console.indexing.co/templates) in the Console. Each one ships with a transformation and a deployment config, runs on Arbitrum out of the box, and can be customized before you deploy. The same templates are usable against the raw API.
+We keep ready-made Arbitrum pipelines. Each one ships with a transformation and a deployment config, runs on Arbitrum out of the box, and can be customized before it's deployed. Tell us which one you want and we'll set it up, or build your own with the raw API below.
 
 | Template | What it captures | Delivery |
 |----------|------------------|----------|
@@ -29,7 +29,7 @@ The fastest way to work with Arbitrum data is to start from one of the Arbitrum 
 | Large Transfer Alerts | Webhook alerts when Arbitrum USDC or USDT transfers cross an amount threshold | Webhook |
 | Large Bridge Value Alerts | Webhook alerts when Arbitrum bridge flows exceed 10k USDC/USDT or 5 ETH | Webhook |
 
-Pick one in the [template gallery](https://console.indexing.co/templates), adjust any configuration items, and deploy.
+To use one, [talk to an engineer](https://www.indexing.co/contact).
 
 ## Deploy via the Raw API
 
@@ -113,10 +113,9 @@ It should only take a few seconds to begin seeing data flow. Once you're done ex
 
 ## Wrap-Up
 
-You've now set up a real-time stream of Arbitrum data using Indexing Co, either from a Console template or directly through the raw API. The same templates and endpoints work across every supported network, so you can extend this pipeline to Base, Optimism, Polygon, and more with a one-line change.
+You've now set up a real-time stream of Arbitrum data using Indexing Co, directly through the raw API. The same endpoints work across every supported network, so you can extend this pipeline to Base, Optimism, Polygon, and more with a one-line change.
 
 Need help or want to go further?
 
-- Start from a template in the [Console](https://console.indexing.co/templates)
 - Reach out at [indexing.co/contact](https://www.indexing.co/contact)
 - Or email us at [hello@indexing.co](mailto:hello@indexing.co)

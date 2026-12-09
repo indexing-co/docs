@@ -17,7 +17,6 @@
             "group": "Introduction",
             "pages": [
               "guide/overview",
-              "guide/console",
               "guide/architecture",
               "guide/quality"
             ]
@@ -236,6 +235,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/guide/console",
+      "destination": "/guide/overview"
+    },
     {
       "source": "/networks/apechain",
       "destination": "/networks/overview"

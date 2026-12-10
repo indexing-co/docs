@@ -7,6 +7,11 @@ At Indexing Co, our goal is to meet the data where it's at (in its raw form) and
 
 Transformations are how we bridge that gap. These are simple (or complex) JavaScript functions that run throughout the distributed network. We call this Just In Time Indexing.
 
+<Note>
+Each transformation runs in an isolated sandbox: no network access, fixed time and memory limits, and only the block
+and our helpers in scope. See [Delivery](/guide/pipelines/delivery#where-your-code-runs).
+</Note>
+
 Here's a simple example. This function simply takes in a new EVM block and returns its `number` and an ISO formatted `timestamp`.
 
 ```javascript

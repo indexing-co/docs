@@ -1,0 +1,34 @@
+---
+title: Delivery
+description: Static IPs, how retries work, and how to avoid duplicates
+---
+
+# Source IP
+
+Deliveries can come from a static IP address. If your endpoint or database sits behind a firewall or an allowlist,
+contact us at [support@indexing.co](mailto:support@indexing.co) and we'll set that up.
+
+# Retries
+
+A delivery that fails (a network error, a timeout, or a `5xx` from your endpoint) is retried with exponential backoff:
+10 seconds, then 20, 40, 80, up to 10 minutes between attempts, for up to 5 attempts. After the last attempt the block
+is set aside for us to inspect; nothing is dropped silently. Answer `2xx` once you have stored a payload.
+
+# Avoiding duplicates
+
+A block can be delivered more than once: after a retry, or after a chain reorganization, when the block is processed
+again. Make your writes idempotent:
+
+- **Databases:** set `uniqueKeys` in the pipeline's `delivery` to the columns that identify a row (for example
+  `["chain", "transaction_hash", "log_index"]`). Rows are upserted on those keys.
+- **Webhooks:** each payload carries the fields your transformation returns; include an identifier (a transaction hash
+  plus log index, for example) and ignore ones you have already stored.
+
+To verify that a webhook came from us and was not replayed, sign deliveries with HMAC: see
+[Create a pipeline](/guide/pipelines/create#signing-deliveries-hmac).
+
+# Where your code runs
+
+Your transformation runs in an isolated sandbox with no network access and fixed time and memory limits. It sees the
+block and the helper `templates`, and returns rows. Anything it needs beyond the block (token metadata, for example)
+comes through the built-in helpers.

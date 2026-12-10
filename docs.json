@@ -45,6 +45,7 @@
             "group": "Deploying Pipelines",
             "pages": [
               "guide/pipelines/create",
+              "guide/pipelines/delivery",
               "guide/pipelines/get",
               "guide/pipelines/disable",
               "guide/pipelines/networks-enable",
@@ -52,7 +53,6 @@
               "guide/pipelines/list",
               "guide/pipelines/status",
               "guide/pipelines/backfill",
-              "guide/pipelines/backfill-wallet",
               "guide/pipelines/stream"
             ]
           }
@@ -490,6 +490,10 @@
     {
       "source": "/networks/zora_sepolia",
       "destination": "/networks/overview"
+    },
+    {
+      "source": "/guide/pipelines/backfill-wallet",
+      "destination": "/guide/pipelines/backfill"
     }
   ]
 }

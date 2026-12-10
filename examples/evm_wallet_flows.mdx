@@ -9,7 +9,7 @@ By the end of this tutorial, you’ll be able to:
 - Track wallet or contract flows across **any EVM chain**
 - Stream token transfer data into **PostgreSQL**, **webhooks**, or other destinations
 - Apply filters to specific wallets, tokens, or transfer amounts
-- Backfill historical data on demand
+- Backfill historical data (on request)
 
 🔑 To get started, you’ll need an API key. You can request access at [indexing.co/contact](https://indexing.co/contact) or by emailing us at [hello@indexing.co](mailto:hello@indexing.co).
 
@@ -109,23 +109,9 @@ The `"networks"` field supports:
 
 # Optional: Backfill Historical Data
 
-Want to backfill historical transfers from a specific period?
-
-```bash
-curl --location 'https://app.indexing.co/dw/pipelines/binance_transfers/backfill' \
---header 'Content-Type: application/json' \
---header 'X-API-KEY: YOUR_API_KEY' \
---data '{
-  "network": "ethereum",
-  "value": "0x3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bE",
-  "beatStart": 23029865,
-  "beatEnd": 23029872,
-  "beats": [23029869]
-}'
-
-```
-
-You can script this to run over large date ranges or trigger programmatically for new addresses.
+Need historical transfers from a specific period? Backfills are available on request: email
+[support@indexing.co](mailto:support@indexing.co) with the pipeline, networks and block range. See
+[Backfill](/guide/pipelines/backfill).
 
 ---
 
@@ -148,7 +134,7 @@ You’ve now deployed a live pipeline on **Indexing Co** that:
 - Tracks 117 Binance addresses
 - Can work across **any EVM chain**
 - Streams token transfers into a database or webhook
-- Can be customized for filtering, backfills, and alerts
+- Can be customized for filtering and alerts (backfills on request)
 
 Ready to build your own?
 

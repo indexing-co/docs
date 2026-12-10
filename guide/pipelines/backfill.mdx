@@ -1,5 +1,12 @@
 ---
 title: Backfill
-description: Backfill a given pipeline for a network + filter value combo
+description: Historical data for a pipeline, available on request
 openapi: POST /pipelines/{name}/backfill
 ---
+
+<Note>
+Backfills are available on request. They are not enabled for new API keys: the endpoint answers `403` with
+`backfill_not_available` until we turn it on for your account. Tell us the pipeline, networks and block range at
+[support@indexing.co](mailto:support@indexing.co), and we'll run it or enable it for you. Backfilled blocks are billed
+like realtime blocks.
+</Note>

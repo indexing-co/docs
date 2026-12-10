@@ -3,3 +3,8 @@ title: Test
 description: Test transformation code without committing it
 openapi: POST /transformations/test
 ---
+
+<Tip>
+Send the code as a file (`-F code=@./my-transform.js`) or wrap it in double quotes (`--form 'code="function (block) { ... }"'`).
+Without the quotes, curl cuts the value at the first `;`.
+</Tip>
